@@ -2,6 +2,7 @@ package config
 
 import (
 	"github.com/spf13/viper"
+	"os"
 )
 
 // Config stores all configuration of the application.
@@ -39,6 +40,7 @@ func LoadConfig(path string) (config Config, err error) {
 	}
 
 	err = viper.Unmarshal(&config)
+	if v := os.Getenv("MONGO_URI"); v != "" { config.MongoURI = v }
 	return
 }
 
