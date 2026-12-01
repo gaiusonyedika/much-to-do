@@ -17,7 +17,7 @@ resource "aws_instance" "bastion" {
 }
 resource "aws_instance" "backend" {
   ami                    = data.aws_ami.al2023.id
-  instance_type          = "t3.micro"
+  instance_type          = "t3.small"
   subnet_id              = aws_subnet.private[0].id
   vpc_security_group_ids = [aws_security_group.backend.id]
   key_name               = var.key_name
